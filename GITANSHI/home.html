@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GITANSHI | Choose Chapter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .chapters {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px;
+    }
+    .card {
+      background: #fff; border: 2px solid #e5e9f2; border-radius: 14px; padding: 16px; text-decoration: none; color: inherit;
+      transition: .2s ease; display: block;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,.06); }
+    .card h3 { margin: 0 0 6px; color: var(--primary); }
+    .card p { margin: 0; color: #4f5b6b; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘 Choose a Chapter</h1>
+    <div class="subtitle">Each chapter opens a Google Forms–style page with 10 MCQ questions. No JavaScript.</div>
+
+    <div class="chapters">
+      <a class="card" href="chapters/ch1.html">
+        <h3>Chapter 1</h3>
+        <p>Patterns in Mathematics</p>
+      </a>
+      <a class="card" href="chapters/ch2.html">
+        <h3>Chapter 2</h3>
+        <p>Lines and Angles</p>
+      </a>
+      <a class="card" href="chapters/ch3.html">
+        <h3>Chapter 3</h3>
+        <p>Number Play</p>
+      </a>
+      <a class="card" href="chapters/ch4.html">
+        <h3>Chapter 4</h3>
+        <p>Data Handling</p>
+      </a>
+      <a class="card" href="chapters/ch5.html">
+        <h3>Chapter 5</h3>
+        <p>Prime Number</p>
+      </a>
+      <a class="card" href="chapters/ch6.html">
+        <h3>Chapter 6</h3>
+        <p>Perimeter and Area</p>
+      </a>
+      <a class="card" href="chapters/ch10.html">
+        <h3>Chapter 10</h3>
+        <p>The Other Side of Zero (Integers)</p>
+      </a>
+    </div>
+
+    <div class="note">Tip: Use the browser Back button to return here from a chapter.</div>
+  </div>
+</body>
+</html>

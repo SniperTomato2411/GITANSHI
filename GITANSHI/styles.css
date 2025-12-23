@@ -1,0 +1,127 @@
+/* Styles for GITANSHI - Grade 6 Quiz (No JS) */
+:root {
+  --primary: #4a6bff;
+  --success: #2e7d32;
+  --danger: #c62828;
+  --light: #f1f5ff;
+  --dark: #2c3e50;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  color: #222;
+  padding: 24px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  color: var(--primary);
+  font-size: 2.1rem;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #4f5b6b;
+  margin-bottom: 20px;
+}
+
+.tabs { margin: 12px 0 18px; }
+.tabs input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+
+.tab-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--light);
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.tab-labels label {
+  background: #fff;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .2s ease;
+  font-weight: 600;
+  user-select: none;
+}
+
+#tab1:checked ~ .tab-labels label[for="tab1"],
+#tab2:checked ~ .tab-labels label[for="tab2"],
+#tab3:checked ~ .tab-labels label[for="tab3"],
+#tab4:checked ~ .tab-labels label[for="tab4"],
+#tab5:checked ~ .tab-labels label[for="tab5"],
+#tab6:checked ~ .tab-labels label[for="tab6"],
+#tab10:checked ~ .tab-labels label[for="tab10"] {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,.08);
+}
+
+.panels { margin-top: 12px; }
+.panel {
+  display: none;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+  animation: fade .3s ease;
+}
+
+#tab1:checked ~ .panels #panel1,
+#tab2:checked ~ .panels #panel2,
+#tab3:checked ~ .panels #panel3,
+#tab4:checked ~ .panels #panel4,
+#tab5:checked ~ .panels #panel5,
+#tab6:checked ~ .panels #panel6,
+#tab10:checked ~ .panels #panel10 { display: block; }
+
+@keyframes fade { from {opacity: 0; transform: translateY(6px);} to {opacity: 1; transform: translateY(0);} }
+
+.question h2 { margin: 0 0 12px; color: var(--dark); font-size: 1.25rem; }
+.explain { color: #4f5b6b; font-size: .95rem; margin-top: 6px; }
+
+.options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.options input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.options label {
+  display: block;
+  background: #fff;
+  border: 2px solid #e5e9f2;
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+.options label:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.06); }
+
+.result { display: none; margin-top: 14px; padding: 12px 14px; border-left: 5px solid; border-radius: 10px; font-weight: 600; }
+.result.correct { background: #e8f5e9; color: var(--success); border-color: var(--success); }
+.result.wrong { background: #ffebee; color: var(--danger); border-color: var(--danger); }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .options { grid-template-columns: 1fr; }
+  h1 { font-size: 1.7rem; }
+}
+
+.note { color: #5f6b7a; font-size: .9rem; margin-top: 10px; text-align: center; }

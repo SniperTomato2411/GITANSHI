@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GITANSHI | Grade 6 Quiz (No JS)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Grade 6 Quiz (No JavaScript)</h1>
+    <div class="subtitle">Chapters 1, 2, 3, 4, 5, 6, and 10 • Sounds + feedback using only HTML & CSS</div>
+
+    <div class="tabs">
+      <!-- Chapter radios -->
+      <input type="radio" name="chap" id="tab1" checked>
+      <input type="radio" name="chap" id="tab2">
+      <input type="radio" name="chap" id="tab3">
+      <input type="radio" name="chap" id="tab4">
+      <input type="radio" name="chap" id="tab5">
+      <input type="radio" name="chap" id="tab6">
+      <input type="radio" name="chap" id="tab10">
+
+      <!-- Tab labels -->
+      <div class="tab-labels">
+        <label for="tab1">Chapter 1</label>
+        <label for="tab2">Chapter 2</label>
+        <label for="tab3">Chapter 3</label>
+        <label for="tab4">Chapter 4</label>
+        <label for="tab5">Chapter 5</label>
+        <label for="tab6">Chapter 6</label>
+        <label for="tab10">Chapter 10</label>
+      </div>
+
+      <div class="panels">
+        <!-- Panel 1 -->
+        <div class="panel" id="panel1">
+          <div class="question">
+            <h2>Patterns in Mathematics: What comes next in the pattern 2, 4, 6, 8, __ ?</h2>
+            <div class="options">
+              <input type="radio" name="q1" id="q1a1">
+              <label for="q1a1">8</label>
+
+              <input type="radio" name="q1" id="q1a2">
+              <label for="q1a2">10</label>
+
+              <input type="radio" name="q1" id="q1a3">
+              <label for="q1a3">12</label>
+
+              <input type="radio" name="q1" id="q1a4">
+              <label for="q1a4">14</label>
+            </div>
+            <!-- Feedback blocks controlled by CSS -->
+            <div class="result correct">
+              🎉 Correct! The pattern increases by 2, so the next number is 10.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              😢 Not quite. The pattern goes +2 each time: 2, 4, 6, 8, 10.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="panel" id="panel2">
+          <div class="question">
+            <h2>Lines and Angles: Angles on a straight line add up to how many degrees?</h2>
+            <div class="options">
+              <input type="radio" name="q2" id="q2a1">
+              <label for="q2a1">90°</label>
+
+              <input type="radio" name="q2" id="q2a2">
+              <label for="q2a2">120°</label>
+
+              <input type="radio" name="q2" id="q2a3">
+              <label for="q2a3">180°</label>
+
+              <input type="radio" name="q2" id="q2a4">
+              <label for="q2a4">360°</label>
+            </div>
+            <div class="result correct">
+              ✅ Correct! A straight line makes 180°.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              ❌ Try again: Angles on a straight line add up to 180°.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="panel" id="panel3">
+          <div class="question">
+            <h2>Number Play: What is the smallest 4-digit number?</h2>
+            <div class="options">
+              <input type="radio" name="q3" id="q3a1">
+              <label for="q3a1">999</label>
+
+              <input type="radio" name="q3" id="q3a2">
+              <label for="q3a2">1000</label>
+
+              <input type="radio" name="q3" id="q3a3">
+              <label for="q3a3">1001</label>
+
+              <input type="radio" name="q3" id="q3a4">
+              <label for="q3a4">1010</label>
+            </div>
+            <div class="result correct">
+              🎯 Correct! The smallest 4-digit number is 1000.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              🙈 Oops! 1000 is the first 4-digit number.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
+        <div class="panel" id="panel4">
+          <div class="question">
+            <h2>Data Handling: Which measure describes the most frequent value in a data set?</h2>
+            <div class="options">
+              <input type="radio" name="q4" id="q4a1">
+              <label for="q4a1">Mode</label>
+
+              <input type="radio" name="q4" id="q4a2">
+              <label for="q4a2">Mean</label>
+
+              <input type="radio" name="q4" id="q4a3">
+              <label for="q4a3">Median</label>
+
+              <input type="radio" name="q4" id="q4a4">
+              <label for="q4a4">Range</label>
+            </div>
+            <div class="result correct">
+              🌟 Correct! Mode is the most frequently occurring value.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              😬 Nope. The mode is the value that appears most often.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 5 -->
+        <div class="panel" id="panel5">
+          <div class="question">
+            <h2>Prime Number: Which of the following is a prime number?</h2>
+            <div class="options">
+              <input type="radio" name="q5" id="q5a1">
+              <label for="q5a1">21</label>
+
+              <input type="radio" name="q5" id="q5a2">
+              <label for="q5a2">25</label>
+
+              <input type="radio" name="q5" id="q5a3">
+              <label for="q5a3">27</label>
+
+              <input type="radio" name="q5" id="q5a4">
+              <label for="q5a4">29</label>
+            </div>
+            <div class="result correct">
+              ✅ Correct! 29 has only two factors: 1 and itself.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              ❌ Not this one. Only 29 is a prime number here.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 6 -->
+        <div class="panel" id="panel6">
+          <div class="question">
+            <h2>Perimeter and Area: What is the perimeter of a rectangle with length 6 cm and width 4 cm?</h2>
+            <div class="options">
+              <input type="radio" name="q6" id="q6a1">
+              <label for="q6a1">10 cm</label>
+
+              <input type="radio" name="q6" id="q6a2">
+              <label for="q6a2">18 cm</label>
+
+              <input type="radio" name="q6" id="q6a3">
+              <label for="q6a3">20 cm</label>
+
+              <input type="radio" name="q6" id="q6a4">
+              <label for="q6a4">24 cm</label>
+            </div>
+            <div class="result correct">
+              👍 Correct! Perimeter = 2 × (L + W) = 2 × (6 + 4) = 20 cm.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              🙃 Nope. Remember: Perimeter = 2 × (length + width).
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 10 -->
+        <div class="panel" id="panel10">
+          <div class="question">
+            <h2>Integers: What is the opposite (additive inverse) of -7?</h2>
+            <div class="options">
+              <input type="radio" name="q10" id="q10a1">
+              <label for="q10a1">-7</label>
+
+              <input type="radio" name="q10" id="q10a2">
+              <label for="q10a2">7</label>
+
+              <input type="radio" name="q10" id="q10a3">
+              <label for="q10a3">0</label>
+
+              <input type="radio" name="q10" id="q10a4">
+              <label for="q10a4">-1</label>
+            </div>
+            <div class="result correct">
+              🥳 Correct! The opposite of -7 is 7.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+            </div>
+            <div class="result wrong">
+              😔 Not correct. The additive inverse of -7 is 7.
+              <audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">Tip: Click any option to hear a sound and see feedback. This page uses only HTML and CSS (no JavaScript).</div>
+  </div>
+
+  <!-- CSS rules to toggle results (kept at end for readability) -->
+  <style>
+    /* Q1 */
+    #q1a2:checked ~ .result.correct { display: block; }
+    #q1a1:checked ~ .result.wrong,
+    #q1a3:checked ~ .result.wrong,
+    #q1a4:checked ~ .result.wrong { display: block; }
+
+    /* Q2 */
+    #q2a3:checked ~ .result.correct { display: block; }
+    #q2a1:checked ~ .result.wrong,
+    #q2a2:checked ~ .result.wrong,
+    #q2a4:checked ~ .result.wrong { display: block; }
+
+    /* Q3 */
+    #q3a2:checked ~ .result.correct { display: block; }
+    #q3a1:checked ~ .result.wrong,
+    #q3a3:checked ~ .result.wrong,
+    #q3a4:checked ~ .result.wrong { display: block; }
+
+    /* Q4 */
+    #q4a1:checked ~ .result.correct { display: block; }
+    #q4a2:checked ~ .result.wrong,
+    #q4a3:checked ~ .result.wrong,
+    #q4a4:checked ~ .result.wrong { display: block; }
+
+    /* Q5 */
+    #q5a4:checked ~ .result.correct { display: block; }
+    #q5a1:checked ~ .result.wrong,
+    #q5a2:checked ~ .result.wrong,
+    #q5a3:checked ~ .result.wrong { display: block; }
+
+    /* Q6 */
+    #q6a3:checked ~ .result.correct { display: block; }
+    #q6a1:checked ~ .result.wrong,
+    #q6a2:checked ~ .result.wrong,
+    #q6a4:checked ~ .result.wrong { display: block; }
+
+    /* Q10 */
+    #q10a2:checked ~ .result.correct { display: block; }
+    #q10a1:checked ~ .result.wrong,
+    #q10a3:checked ~ .result.wrong,
+    #q10a4:checked ~ .result.wrong { display: block; }
+  </style>
+</body>
+</html>

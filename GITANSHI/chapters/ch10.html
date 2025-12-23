@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 10 – Integers (No JS)</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .form { display: grid; gap: 18px; }
+    .qcard { background: #fff; border: 2px solid #e5e9f2; border-radius: 14px; padding: 16px; }
+    .qtitle { font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .otype { color: #4f5b6b; font-size: .9rem; margin-bottom: 10px; }
+    .options { margin-top: 10px; }
+    .options input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .options label { display: block; text-align: left; padding: 10px 12px; border: 2px solid #e5e9f2; border-radius: 10px; margin: 8px 0; cursor: pointer; transition: .2s ease; }
+    .options label:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,.06); transform: translateY(-2px); }
+
+    .result { display: none; margin-top: 12px; padding: 12px 14px; border-left: 5px solid; border-radius: 10px; font-weight: 600; }
+    .result.correct { background: #e8f5e9; color: var(--success); border-color: var(--success); }
+    .result.wrong { background: #ffebee; color: var(--danger); border-color: var(--danger); }
+
+    .nav { display: flex; gap: 10px; margin-top: 6px; }
+    .btn { display: inline-block; background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 999px; text-decoration: none; transition: .2s ease; }
+    .btn:hover { background: #3a5bd9; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+
+    /* MCQ logic using :has() */
+    .q1:has(#q1a2:checked) .feedback-q1 .correct { display: block; } .q1:has(input[type=radio]:checked):not(:has(#q1a2:checked)) .feedback-q1 .wrong { display: block; }
+    .q2:has(#q2a3:checked) .feedback-q2 .correct { display: block; } .q2:has(input[type=radio]:checked):not(:has(#q2a3:checked)) .feedback-q2 .wrong { display: block; }
+    .q3:has(#q3a4:checked) .feedback-q3 .correct { display: block; } .q3:has(input[type=radio]:checked):not(:has(#q3a4:checked)) .feedback-q3 .wrong { display: block; }
+    .q4:has(#q4a1:checked) .feedback-q4 .correct { display: block; } .q4:has(input[type=radio]:checked):not(:has(#q4a1:checked)) .feedback-q4 .wrong { display: block; }
+    .q5:has(#q5a2:checked) .feedback-q5 .correct { display: block; } .q5:has(input[type=radio]:checked):not(:has(#q5a2:checked)) .feedback-q5 .wrong { display: block; }
+    .q6:has(#q6a1:checked) .feedback-q6 .correct { display: block; } .q6:has(input[type=radio]:checked):not(:has(#q6a1:checked)) .feedback-q6 .wrong { display: block; }
+    .q7:has(#q7a3:checked) .feedback-q7 .correct { display: block; } .q7:has(input[type=radio]:checked):not(:has(#q7a3:checked)) .feedback-q7 .wrong { display: block; }
+    .q8:has(#q8a1:checked) .feedback-q8 .correct { display: block; } .q8:has(input[type=radio]:checked):not(:has(#q8a1:checked)) .feedback-q8 .wrong { display: block; }
+    .q9:has(#q9a4:checked) .feedback-q9 .correct { display: block; } .q9:has(input[type=radio]:checked):not(:has(#q9a4:checked)) .feedback-q9 .wrong { display: block; }
+    .q10:has(#q10a2:checked) .feedback-q10 .correct { display: block; } .q10:has(input[type=radio]:checked):not(:has(#q10a2:checked)) .feedback-q10 .wrong { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav"><a class="btn" href="../home.html">← Back to Chapters</a></div>
+    <h1>Chapter 10: Integers</h1>
+    <div class="subtitle">10 MCQs • No JavaScript • Sounds on feedback</div>
+
+    <div class="form">
+      <div class="qcard q1">
+        <div class="qtitle">Q1. Opposite (additive inverse) of −7 is:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q1" id="q1a1"><label for="q1a1">−7</label>
+          <input type="radio" name="q1" id="q1a2"><label for="q1a2">7</label>
+          <input type="radio" name="q1" id="q1a3"><label for="q1a3">0</label>
+          <input type="radio" name="q1" id="q1a4"><label for="q1a4">−1</label>
+        </div>
+        <div class="feedback-q1"><div class="result correct">🎉 Correct! The opposite of −7 is 7.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">😢 Incorrect. Additive inverse of −7 is 7.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q2">
+        <div class="qtitle">Q2. −5 + (−3) =</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q2" id="q2a1"><label for="q2a1">−2</label>
+          <input type="radio" name="q2" id="q2a2"><label for="q2a2">8</label>
+          <input type="radio" name="q2" id="q2a3"><label for="q2a3">−8</label>
+          <input type="radio" name="q2" id="q2a4"><label for="q2a4">2</label>
+        </div>
+        <div class="feedback-q2"><div class="result correct">✅ Correct! Sum = −8 (adding negatives).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">❌ Not quite. −5 + −3 = −8.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q3">
+        <div class="qtitle">Q3. |−12| (absolute value) equals:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q3" id="q3a1"><label for="q3a1">−12</label>
+          <input type="radio" name="q3" id="q3a2"><label for="q3a2">0</label>
+          <input type="radio" name="q3" id="q3a3"><label for="q3a3">6</label>
+          <input type="radio" name="q3" id="q3a4"><label for="q3a4">12</label>
+        </div>
+        <div class="feedback-q3"><div class="result correct">🎯 Correct! Absolute value is distance from 0: 12.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">🙈 Incorrect. |−12| = 12 (always non-negative).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q4">
+        <div class="qtitle">Q4. On a number line, moving left means the number:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q4" id="q4a1"><label for="q4a1">Decreases</label>
+          <input type="radio" name="q4" id="q4a2"><label for="q4a2">Increases</label>
+          <input type="radio" name="q4" id="q4a3"><label for="q4a3">Stays same</label>
+          <input type="radio" name="q4" id="q4a4"><label for="q4a4">Becomes positive</label>
+        </div>
+        <div class="feedback-q4"><div class="result correct">🎉 Correct! Left movement decreases value.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">😢 Not quite. Left is lesser, right is greater on the number line.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q5">
+        <div class="qtitle">Q5. Which is greater: −2 or −5?</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q5" id="q5a1"><label for="q5a1">−5</label>
+          <input type="radio" name="q5" id="q5a2"><label for="q5a2">−2</label>
+          <input type="radio" name="q5" id="q5a3"><label for="q5a3">Both equal</label>
+          <input type="radio" name="q5" id="q5a4"><label for="q5a4">Cannot compare</label>
+        </div>
+        <div class="feedback-q5"><div class="result correct">✅ Correct! −2 is to the right of −5, so greater.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">❌ Incorrect. Bigger negative is the one closer to zero (−2 > −5).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q6">
+        <div class="qtitle">Q6. The value of (−3) × 4 is:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q6" id="q6a1"><label for="q6a1">−12</label>
+          <input type="radio" name="q6" id="q6a2"><label for="q6a2">12</label>
+          <input type="radio" name="q6" id="q6a3"><label for="q6a3">−7</label>
+          <input type="radio" name="q6" id="q6a4"><label for="q6a4">7</label>
+        </div>
+        <div class="feedback-q6"><div class="result correct">🎯 Correct! Negative × positive = negative (−12).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">🙈 Not quite. Signs rule: (−) × (+) = (−).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q7">
+        <div class="qtitle">Q7. The opposite of 0 is:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q7" id="q7a1"><label for="q7a1">1</label>
+          <input type="radio" name="q7" id="q7a2"><label for="q7a2">−1</label>
+          <input type="radio" name="q7" id="q7a3"><label for="q7a3">0</label>
+          <input type="radio" name="q7" id="q7a4"><label for="q7a4">None</label>
+        </div>
+        <div class="feedback-q7"><div class="result correct">🎉 Correct! 0 is its own opposite in integers.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">😢 Not quite. Only 0 is its own inverse.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q8">
+        <div class="qtitle">Q8. Which statement is true?</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q8" id="q8a1"><label for="q8a1">(−) + (−) = (−)</label>
+          <input type="radio" name="q8" id="q8a2"><label for="q8a2">(−) + (−) = (+)</label>
+          <input type="radio" name="q8" id="q8a3"><label for="q8a3">(+) + (+) = (−)</label>
+          <input type="radio" name="q8" id="q8a4"><label for="q8a4">(−) − (−) = (−)</label>
+        </div>
+        <div class="feedback-q8"><div class="result correct">🎯 Correct! Adding two negatives gives a more negative result.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">🙈 Not quite. (−) + (−) stays negative; (−) − (−) can be positive depending on values.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q9">
+        <div class="qtitle">Q9. Which is the smallest?</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q9" id="q9a1"><label for="q9a1">−10</label>
+          <input type="radio" name="q9" id="q9a2"><label for="q9a2">−3</label>
+          <input type="radio" name="q9" id="q9a3"><label for="q9a3">0</label>
+          <input type="radio" name="q9" id="q9a4"><label for="q9a4">−12</label>
+        </div>
+        <div class="feedback-q9"><div class="result correct">✅ Correct! −12 is farthest left (smallest).<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">❌ Not quite. On number line, farther left is smaller.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="qcard q10">
+        <div class="qtitle">Q10. (−4) − (−6) equals:</div>
+        <div class="otype">MCQ</div>
+        <div class="options">
+          <input type="radio" name="q10" id="q10a1"><label for="q10a1">−10</label>
+          <input type="radio" name="q10" id="q10a2"><label for="q10a2">2</label>
+          <input type="radio" name="q10" id="q10a3"><label for="q10a3">−2</label>
+          <input type="radio" name="q10" id="q10a4"><label for="q10a4">10</label>
+        </div>
+        <div class="feedback-q10"><div class="result correct">🥳 Correct! Subtracting a negative is adding: −4 + 6 = 2.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio></div><div class="result wrong">😔 Not quite. (−) − (−) becomes addition of the second number.<audio autoplay src="https://assets.mixkit.co/active_storage/sfx/2588/2588-preview.mp3"></audio></div></div>
+      </div>
+
+      <div class="nav"><a class="btn" href="../home.html">Finish → Back to Chapters</a></div>
+    </div>
+  </div>
+</body>
+</html>
